@@ -1,0 +1,288 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant touch (@media (hover: none));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-primary-bright: var(--primary-bright);
+  --color-primary-deep: var(--primary-deep);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --shadow-gold: var(--shadow-gold);
+  --shadow-deep: var(--shadow-deep);
+  --ease-lux: var(--ease-lux);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.125rem;
+  --background: oklch(0.1448 0 0);
+  --foreground: oklch(0.9568 0.0119 79.78);
+  --card: oklch(0.185 0.004 80);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.2 0.006 80);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.7665 0.1387 91.06);
+  --primary-foreground: oklch(0.1448 0 0);
+  --primary-bright: oklch(0.8867 0.104 94.08);
+  --primary-deep: oklch(0.63 0.115 86);
+  --secondary: oklch(0.24 0.008 80);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.24 0.008 80);
+  --muted-foreground: oklch(0.74 0.018 80);
+  --accent: oklch(0.7665 0.1387 91.06);
+  --accent-foreground: oklch(0.1448 0 0);
+  --destructive: oklch(0.7 0.17 25);
+  --destructive-foreground: oklch(0.1448 0 0);
+  --whatsapp: oklch(0.761 0.2015 149.74);
+  --whatsapp-foreground: oklch(0.1448 0 0);
+  --border: oklch(0.9568 0.0119 79.78 / 14%);
+  --input: oklch(0.9568 0.0119 79.78 / 28%);
+  --ring: var(--primary-bright);
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-gold: 0 24px 60px -24px oklch(0.7665 0.1387 91.06 / 45%);
+  --shadow-deep: 0 40px 80px -30px oklch(0 0 0 / 80%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    overflow-x: clip;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+@utility font-display {
+  font-family: "Playfair Display", Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 92rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+@utility section-y {
+  padding-block: clamp(5rem, 11vw, 10rem);
+}
+
+@utility text-section {
+  font-size: clamp(2.5rem, 6.2vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+@utility glass {
+  background: linear-gradient(120deg, oklch(0.22 0.008 80 / 78%), oklch(0.15 0.004 80 / 66%));
+  backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid oklch(0.9568 0.0119 79.78 / 14%);
+}
+
+@utility gold-flow {
+  background-image: linear-gradient(
+    115deg,
+    var(--primary-deep),
+    var(--primary) 22%,
+    var(--primary-bright) 40%,
+    var(--primary) 58%,
+    var(--primary-deep) 78%,
+    var(--primary-bright)
+  );
+  background-size: 320% 320%;
+  animation: gold-flow 14s ease-in-out infinite alternate;
+}
+
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility sweep {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color 0.4s var(--ease-lux),
+    border-color 0.4s var(--ease-lux);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.55s var(--ease-lux);
+  }
+  &:hover::before {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+@utility marquee-track {
+  animation: marquee 34s linear infinite;
+}
+
+@utility pulse-ring {
+  animation: pulse-ring 2.2s var(--ease-lux) infinite;
+}
+
+/* Preloader: plain CSS, so it always clears even before the page's code has loaded. */
+@utility preloader {
+  animation: preloader-gone 0s linear 2.45s forwards;
+}
+@utility preloader-top {
+  animation: preloader-up 0.95s cubic-bezier(0.76, 0, 0.24, 1) 1.5s forwards;
+}
+@utility preloader-bottom {
+  animation: preloader-down 0.95s cubic-bezier(0.76, 0, 0.24, 1) 1.5s forwards;
+}
+@utility preloader-letter {
+  animation: letter-up 0.8s var(--ease-lux) both;
+  animation-delay: calc(0.12s + var(--i) * 0.035s);
+}
+@utility preloader-thread {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: thread-draw 1.05s cubic-bezier(0.65, 0, 0.35, 1) 0.35s forwards;
+}
+
+@keyframes gold-flow {
+  to {
+    background-position: 100% 100%;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes pulse-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+@keyframes preloader-gone {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes preloader-up {
+  to {
+    transform: translate3d(0, -101%, 0);
+  }
+}
+@keyframes preloader-down {
+  to {
+    transform: translate3d(0, 101%, 0);
+  }
+}
+@keyframes letter-up {
+  from {
+    transform: translate3d(0, 115%, 0);
+  }
+}
+@keyframes thread-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    display: none;
+  }
+  .marquee-track,
+  .pulse-ring,
+  .gold-flow {
+    animation: none;
+  }
+}
